@@ -1,0 +1,137 @@
+{
+    "_comment": "Known malicious domain patterns, DGA signatures, and tunneling indicators",
+    "_version": "1.0",
+    "_updated": "2024-01-01",
+
+    "known_malicious_domains": [
+        "tunnel.evil-c2.net",
+        "data.exfil-server.com",
+        "c2.badactor.ru",
+        "beacon.malware-c2.xyz",
+        "update.fake-microsoft.com",
+        "cdn.phish-site.tk",
+        "api.evil-botnet.ml"
+    ],
+
+    "c2_domain_patterns": {
+        "comment": "Regex patterns matching known C2 domain structures",
+        "patterns": [
+            ".*\\.evil-c2\\..*",
+            ".*-update\\.xyz$",
+            ".*\\.dyn\\..*",
+            ".*beacon.*\\.tk$",
+            ".*bot.*\\.ml$",
+            ".*c2.*\\.top$"
+        ]
+    },
+
+    "dns_tunneling_tools": {
+        "comment": "Domains and patterns associated with known DNS tunneling tools",
+        "tools": {
+            "iodine": {
+                "indicators": [
+                    "High volume of base32-encoded subdomains",
+                    "NULL record type queries",
+                    "Subdomain labels > 30 characters"
+                ],
+                "typical_entropy": "> 4.0 bits"
+            },
+            "dns2tcp": {
+                "indicators": [
+                    "TXT record queries with long encoded data",
+                    "High TXT query volume to single domain"
+                ]
+            },
+            "dnscat2": {
+                "indicators": [
+                    "Regular small DNS queries to same domain",
+                    "Hex-encoded subdomains",
+                    "CNAME and MX record abuse"
+                ]
+            }
+        }
+    },
+
+    "dga_families": {
+        "comment": "Known DGA malware families and their domain generation characteristics",
+        "families": {
+            "conficker": {
+                "tlds": [".com", ".net", ".org", ".info", ".biz", ".ws", ".cc"],
+                "label_length": "9-11",
+                "entropy_range": "3.2-4.1",
+                "description": "Uses date-seeded PRNG for daily domain rotation"
+            },
+            "zeus": {
+                "tlds": [".com", ".ru", ".net"],
+                "label_length": "8-16",
+                "entropy_range": "3.5-4.5",
+                "description": "High randomness, mixes vowels/consonants less than English"
+            },
+            "gameover_zeus": {
+                "tlds": [".com", ".net", ".ru", ".in", ".info"],
+                "label_length": "12-18",
+                "entropy_range": "3.8-5.0",
+                "description": "Very high entropy, nearly no English bigrams"
+            },
+            "cryptolocker": {
+                "tlds": [".ru", ".biz", ".info", ".com"],
+                "label_length": "8-20",
+                "entropy_range": "3.5-4.8"
+            },
+            "emotet": {
+                "tlds": [".com", ".org", ".net"],
+                "label_length": "5-15",
+                "entropy_range": "3.0-4.2",
+                "description": "Some English-like patterns interspersed with random chars"
+            }
+        }
+    },
+
+    "suspicious_tlds": {
+        "comment": "Top-level domains frequently used by malware due to low cost or free registration",
+        "tlds": [
+            ".top", ".xyz", ".tk", ".ml", ".ga", ".cf", ".gq", ".pw",
+            ".club", ".online", ".site", ".space", ".tech", ".work",
+            ".info", ".biz", ".ws", ".cc"
+        ],
+        "note": "These TLDs also have many legitimate uses — treat as a risk factor, not confirmation"
+    },
+
+    "dga_detection_thresholds": {
+        "comment": "Threshold values tuned based on analysis of known DGA families",
+        "entropy_threshold": 3.5,
+        "min_label_length": 8,
+        "consonant_ratio_threshold": 0.75,
+        "digit_ratio_threshold": 0.40,
+        "ngram_score_threshold": 0.01,
+        "note": "Lower thresholds = more sensitive (more false positives); higher = fewer false positives"
+    },
+
+    "dga_patterns": [
+        ".*[0-9]{4,}.*\\.(xyz|top|tk|ml|ga|cf)$",
+        ".*[bcdfghjklmnpqrstvwxyz]{5,}.*\\..*$",
+        "^[a-z0-9]{15,}\\.(com|net|org|info)$"
+    ],
+
+    "trusted_domains": {
+        "comment": "Domains that should never be flagged for tunneling/DGA (benign high-frequency)",
+        "domains": [
+            "google.com", "googleapis.com", "gstatic.com", "googleusercontent.com",
+            "microsoft.com", "windows.com", "windowsupdate.com", "office.com",
+            "office365.com", "live.com", "outlook.com", "azure.com",
+            "apple.com", "icloud.com", "mzstatic.com",
+            "cloudflare.com", "cloudflare.net", "fastly.net",
+            "akamai.com", "akamaiedge.net", "akamaihd.net",
+            "amazonaws.com", "awsstatic.com", "aws.com",
+            "facebook.com", "fbcdn.net", "instagram.com",
+            "twitter.com", "t.co",
+            "youtube.com", "googlevideo.com",
+            "netflix.com", "nflxso.net",
+            "github.com", "githubusercontent.com", "githubassets.com",
+            "ubuntu.com", "debian.org", "centos.org",
+            "ocsp.pki.goog", "ocsp.digicert.com", "crt.sh",
+            "pool.ntp.org", "time.windows.com",
+            "in-addr.arpa", "ip6.arpa"
+        ]
+    }
+}

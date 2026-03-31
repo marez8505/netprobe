@@ -1,0 +1,90 @@
+{
+    "_comment": "Known C2 ports, backdoor ports, and ports commonly used for covert channels",
+    "_version": "1.0",
+    "_updated": "2024-01-01",
+
+    "c2_framework_ports": {
+        "metasploit": {
+            "ports": [4444, 4445, 4446, 4447, 4448],
+            "description": "Metasploit Framework default listener ports",
+            "severity": "CRITICAL"
+        },
+        "cobalt_strike": {
+            "ports": [50050, 50051, 50052, 50053],
+            "description": "Cobalt Strike Team Server default ports",
+            "severity": "CRITICAL"
+        },
+        "empire": {
+            "ports": [1234, 4444, 8080, 8443],
+            "description": "PowerShell Empire / Python Empire default listener ports",
+            "severity": "HIGH"
+        },
+        "covenant": {
+            "ports": [7443, 8443, 80, 443],
+            "description": "Covenant C2 framework ports",
+            "severity": "HIGH"
+        },
+        "sliver": {
+            "ports": [31337, 8888, 9999],
+            "description": "Sliver C2 framework default ports",
+            "severity": "HIGH"
+        },
+        "brute_ratel": {
+            "ports": [443, 8443, 8080],
+            "description": "Brute Ratel C4 framework ports",
+            "severity": "CRITICAL"
+        }
+    },
+
+    "known_backdoor_ports": [
+        {"port": 1234,  "name": "SubSeven/Empire",   "severity": "CRITICAL"},
+        {"port": 1337,  "name": "1337-backdoor",      "severity": "HIGH"},
+        {"port": 4444,  "name": "Metasploit/various", "severity": "CRITICAL"},
+        {"port": 5555,  "name": "Android ADB/misc",   "severity": "HIGH"},
+        {"port": 6666,  "name": "IRC/backdoor",        "severity": "HIGH"},
+        {"port": 6667,  "name": "IRC (unencrypted)",   "severity": "MEDIUM"},
+        {"port": 7777,  "name": "Various backdoors",   "severity": "HIGH"},
+        {"port": 8888,  "name": "Jupyter/backdoor",    "severity": "MEDIUM"},
+        {"port": 9999,  "name": "Various backdoors",   "severity": "HIGH"},
+        {"port": 12345, "name": "NetBus RAT",          "severity": "CRITICAL"},
+        {"port": 31337, "name": "Back Orifice/elite",  "severity": "CRITICAL"},
+        {"port": 54321, "name": "Back Orifice 2000",   "severity": "CRITICAL"},
+        {"port": 2222,  "name": "SSH-alt/backdoor",    "severity": "MEDIUM"},
+        {"port": 3333,  "name": "Misc backdoor",       "severity": "MEDIUM"},
+        {"port": 9898,  "name": "Misc backdoor",       "severity": "MEDIUM"},
+        {"port": 11111, "name": "Misc backdoor",       "severity": "MEDIUM"},
+        {"port": 22222, "name": "Misc backdoor",       "severity": "MEDIUM"},
+        {"port": 33333, "name": "Misc backdoor",       "severity": "MEDIUM"},
+        {"port": 44444, "name": "Misc backdoor",       "severity": "MEDIUM"},
+        {"port": 55555, "name": "Misc backdoor",       "severity": "MEDIUM"}
+    ],
+
+    "suspicious_high_ports": {
+        "comment": "Registered/ephemeral ports frequently abused by malware",
+        "ports": [
+            4899, 5800, 5900, 9090, 10000, 65535, 65000, 50000
+        ]
+    },
+
+    "covert_channel_ports": {
+        "comment": "Legitimate ports commonly abused for covert channels",
+        "ports": {
+            "53": "DNS (tunneling via iodine, dns2tcp, dnscat2)",
+            "80": "HTTP (malware downloads, C2 over HTTP)",
+            "123": "NTP (protocol abuse for covert channel)",
+            "443": "HTTPS (encrypted C2, Cobalt Strike default)",
+            "8080": "HTTP-alt (unencrypted C2, Empire)",
+            "8443": "HTTPS-alt (Covenant, encrypted C2)",
+            "2095": "cPanel (used as proxy port by some malware)",
+            "2096": "cPanel SSL (same)"
+        }
+    },
+
+    "threat_intelligence_ports": {
+        "comment": "Ports reported in threat intelligence feeds as C2 channels",
+        "ports": [
+            80, 443, 4444, 8080, 8443, 1080, 3128, 3333,
+            7080, 7777, 8000, 8888, 9001, 9050, 9051, 9150
+        ]
+    }
+}

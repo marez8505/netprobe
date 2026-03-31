@@ -1,0 +1,85 @@
+{
+    "_comment": "Normal protocol distribution baselines for anomaly detection",
+    "_version": "1.0",
+    "_updated": "2024-01-01",
+
+    "enterprise_network": {
+        "description": "Typical enterprise office network traffic distribution",
+        "protocol_percentages": {
+            "TCP": {"min": 60, "max": 85, "typical": 72},
+            "UDP": {"min": 10, "max": 35, "typical": 22},
+            "ICMP": {"min": 0, "max": 3, "typical": 1},
+            "Other": {"min": 0, "max": 5, "typical": 2}
+        },
+        "top_ports_by_packet_count": [443, 80, 53, 8080, 8443, 25, 587, 993, 995],
+        "top_ports_by_bytes": [443, 80, 8080, 8443, 21, 25],
+        "encrypted_traffic_percentage": {"min": 60, "max": 85, "typical": 75},
+        "anomaly_indicators": {
+            "icmp_percentage_threshold": 5.0,
+            "unknown_protocol_threshold": 3.0
+        }
+    },
+
+    "home_network": {
+        "description": "Typical home/residential network",
+        "protocol_percentages": {
+            "TCP": {"min": 65, "max": 90, "typical": 78},
+            "UDP": {"min": 8, "max": 30, "typical": 18},
+            "ICMP": {"min": 0, "max": 2, "typical": 0.5}
+        },
+        "top_ports_by_packet_count": [443, 80, 53, 8080, 1900, 5353],
+        "encrypted_traffic_percentage": {"min": 70, "max": 90, "typical": 82}
+    },
+
+    "data_center": {
+        "description": "Data center / server-to-server traffic",
+        "protocol_percentages": {
+            "TCP": {"min": 75, "max": 95, "typical": 85},
+            "UDP": {"min": 3, "max": 20, "typical": 12},
+            "ICMP": {"min": 0, "max": 1, "typical": 0.2}
+        },
+        "top_ports": [443, 80, 22, 3306, 5432, 6379, 27017, 8080, 8443]
+    },
+
+    "anomaly_thresholds": {
+        "comment": "Thresholds for protocol anomaly detection",
+        "icmp_percentage_alert": 5.0,
+        "icmp_payload_size_normal_max": 64,
+        "icmp_payload_size_suspicious": 200,
+        "dns_percentage_by_packets_alert": 30.0,
+        "dns_over_tcp_normal_max_per_minute": 2,
+        "dns_over_tcp_alert_count": 10,
+        "syn_only_ratio_alert": 0.5,
+        "rst_ratio_alert": 0.3
+    },
+
+    "expected_port_protocols": {
+        "comment": "Expected protocol for well-known ports (for protocol abuse detection)",
+        "TCP_only": [22, 23, 25, 80, 110, 143, 443, 465, 587, 993, 995, 3389, 5900],
+        "UDP_only": [53, 67, 68, 69, 123, 161, 162, 514],
+        "TCP_and_UDP": [53, 88, 111, 135],
+        "encrypted_ports": [443, 465, 636, 993, 995, 8443, 1194, 500, 4500]
+    },
+
+    "behavioral_baselines": {
+        "average_session_duration_seconds": {
+            "http": 5,
+            "https": 15,
+            "smtp": 30,
+            "ssh": 600,
+            "rdp": 3600,
+            "suspicious_long_lived": 86400
+        },
+        "normal_upload_ratio": {
+            "web_browsing": 0.05,
+            "email_send": 0.45,
+            "file_upload": 0.70,
+            "suspicious_exfil": 0.95
+        },
+        "dns_queries_per_minute": {
+            "normal_host": {"min": 0, "max": 5, "typical": 1},
+            "busy_host": {"min": 0, "max": 20, "typical": 5},
+            "dns_tunneling_indicator": 30
+        }
+    }
+}

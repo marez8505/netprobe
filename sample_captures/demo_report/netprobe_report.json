@@ -1,0 +1,2080 @@
+{
+  "report_metadata": {
+    "total_packets": 3298,
+    "capture_duration": 2044.329087972641,
+    "analysis_timestamp": "2026-03-31 16:43:27 UTC",
+    "overall_risk": "CRITICAL",
+    "max_threat_score": 100.0
+  },
+  "threat_summary": {
+    "critical": 4,
+    "high": 0,
+    "medium": 1,
+    "low": 0,
+    "total_threats": 5
+  },
+  "threat_entries": [
+    {
+      "ip": "192.168.1.50",
+      "threat_score": 100.0,
+      "severity": "CRITICAL",
+      "categories": [
+        "C2",
+        "DGA"
+      ],
+      "evidence": [
+        "C2 Beacon: 35 connections to 10.13.37.1:4444 every ~60s (CV=0.004)",
+        "DNS dga: 622s56pnmpvxcywxwcp.ga",
+        "DNS dga: coh47kw69yu3fhmum22pyw.xyz",
+        "DNS dga: w7ubux306bjvr01c.xyz",
+        "DNS dga: rc93c02hktwpyoksljkn5.tk",
+        "DNS dga: bn2zfruy2r8q.tk",
+        "DNS dga: sxtoc24xm0gn673mqg.ml",
+        "DNS dga: 5ucydh2499w3vxzs7t.tk",
+        "DNS dga: 77t83kr9zpyuy.ml",
+        "DNS dga: 1pkkxupydfkq5y3d3k.top"
+      ],
+      "findings": [
+        {
+          "src_ip": "192.168.1.50",
+          "dst_ip": "10.13.37.1",
+          "dst_port": 4444,
+          "service": "METASPLOIT",
+          "connection_count": 35,
+          "beacon_score": 100.0,
+          "severity": "CRITICAL",
+          "timing": {
+            "mean_interval_sec": 60.0,
+            "std_interval_sec": 0.26,
+            "cv_interval": 0.0043,
+            "min_interval_sec": 59.44,
+            "max_interval_sec": 60.5,
+            "formatted_period": "1.0m"
+          },
+          "payload": {
+            "mean_size_bytes": 0.0,
+            "size_cv": 999.0,
+            "unique_sizes": 1
+          },
+          "behavioral": {
+            "off_hours_ratio": 1.0,
+            "duration": "34.0m",
+            "total_bytes": "0 B",
+            "suspected_framework": "Metasploit"
+          },
+          "score_breakdown": {
+            "timing_score": 45.0,
+            "size_score": 18.0,
+            "behavioral_score": 40.0
+          },
+          "evidence": [
+            "Near-perfect periodicity: CV=0.0043 (< 0.05 = highly automated)",
+            "Beacon period: 1.0m (\u00b1255.6ms)",
+            "All 35 connections have identical payload size (0 bytes)",
+            "Suspicious destination port: 4444 (METASPLOIT - known C2/backdoor port)",
+            "Predominantly off-hours activity: 100% of connections between 22:00 and 06:00",
+            "Connection count: 35 connections over 34.0m"
+          ],
+          "first_seen": "2023-11-14 22:13:25 UTC",
+          "last_seen": "2023-11-14 22:47:25 UTC"
+        },
+        {
+          "type": "dga",
+          "domain": "622s56pnmpvxcywxwcp.ga",
+          "severity": "CRITICAL",
+          "score": 90.0,
+          "evidence": [
+            "DGA indicator: high_consonant_ratio:1.00",
+            "Domain: 622s56pnmpvxcywxwcp.ga",
+            "Confidence: 100.0%",
+            "Suspicious TLD: ga",
+            "Queried exactly once (typical of DGA rotation)"
+          ],
+          "src_ip": "192.168.1.50",
+          "dst_ip": "",
+          "packet_count": 1,
+          "estimated_bytes": "0 B"
+        },
+        {
+          "type": "dga",
+          "domain": "coh47kw69yu3fhmum22pyw.xyz",
+          "severity": "HIGH",
+          "score": 74.796,
+          "evidence": [
+            "DGA indicator: high_entropy:3.91",
+            "Domain: coh47kw69yu3fhmum22pyw.xyz",
+            "Confidence: 78.3%",
+            "Suspicious TLD: xyz",
+            "Queried exactly once (typical of DGA rotation)"
+          ],
+          "src_ip": "192.168.1.50",
+          "dst_ip": "",
+          "packet_count": 1,
+          "estimated_bytes": "0 B"
+        },
+        {
+          "type": "dga",
+          "domain": "w7ubux306bjvr01c.xyz",
+          "severity": "HIGH",
+          "score": 70.75,
+          "evidence": [
+            "DGA indicator: high_entropy:3.62",
+            "Domain: w7ubux306bjvr01c.xyz",
+            "Confidence: 72.5%",
+            "Suspicious TLD: xyz",
+            "Queried exactly once (typical of DGA rotation)"
+          ],
+          "src_ip": "192.168.1.50",
+          "dst_ip": "",
+          "packet_count": 1,
+          "estimated_bytes": "0 B"
+        },
+        {
+          "type": "dga",
+          "domain": "rc93c02hktwpyoksljkn5.tk",
+          "severity": "HIGH",
+          "score": 76.9898,
+          "evidence": [
+            "DGA indicator: high_entropy:4.07",
+            "Domain: rc93c02hktwpyoksljkn5.tk",
+            "Confidence: 81.4%",
+            "Suspicious TLD: tk",
+            "Queried exactly once (typical of DGA rotation)"
+          ],
+          "src_ip": "192.168.1.50",
+          "dst_ip": "",
+          "packet_count": 1,
+          "estimated_bytes": "0 B"
+        },
+        {
+          "type": "dga",
+          "domain": "bn2zfruy2r8q.tk",
+          "severity": "CRITICAL",
+          "score": 82.22222222222223,
+          "evidence": [
+            "DGA indicator: high_consonant_ratio:0.89",
+            "Domain: bn2zfruy2r8q.tk",
+            "Confidence: 88.9%",
+            "Suspicious TLD: tk",
+            "Queried exactly once (typical of DGA rotation)"
+          ],
+          "src_ip": "192.168.1.50",
+          "dst_ip": "",
+          "packet_count": 1,
+          "estimated_bytes": "0 B"
+        },
+        {
+          "type": "dga",
+          "domain": "sxtoc24xm0gn673mqg.ml",
+          "severity": "HIGH",
+          "score": 73.7124,
+          "evidence": [
+            "DGA indicator: high_entropy:3.84",
+            "Domain: sxtoc24xm0gn673mqg.ml",
+            "Confidence: 76.7%",
+            "Suspicious TLD: ml",
+            "Queried exactly once (typical of DGA rotation)"
+          ],
+          "src_ip": "192.168.1.50",
+          "dst_ip": "",
+          "packet_count": 1,
+          "estimated_bytes": "0 B"
+        },
+        {
+          "type": "dga",
+          "domain": "5ucydh2499w3vxzs7t.tk",
+          "severity": "HIGH",
+          "score": 76.82319999999999,
+          "evidence": [
+            "DGA indicator: high_entropy:4.06",
+            "Domain: 5ucydh2499w3vxzs7t.tk",
+            "Confidence: 81.2%",
+            "Suspicious TLD: tk",
+            "Queried exactly once (typical of DGA rotation)"
+          ],
+          "src_ip": "192.168.1.50",
+          "dst_ip": "",
+          "packet_count": 1,
+          "estimated_bytes": "0 B"
+        },
+        {
+          "type": "dga",
+          "domain": "77t83kr9zpyuy.ml",
+          "severity": "CRITICAL",
+          "score": 81.25,
+          "evidence": [
+            "DGA indicator: high_consonant_ratio:0.88",
+            "Domain: 77t83kr9zpyuy.ml",
+            "Confidence: 87.5%",
+            "Suspicious TLD: ml",
+            "Queried exactly once (typical of DGA rotation)"
+          ],
+          "src_ip": "192.168.1.50",
+          "dst_ip": "",
+          "packet_count": 1,
+          "estimated_bytes": "0 B"
+        },
+        {
+          "type": "dga",
+          "domain": "1pkkxupydfkq5y3d3k.top",
+          "severity": "CRITICAL",
+          "score": 85.0,
+          "evidence": [
+            "DGA indicator: high_consonant_ratio:0.93",
+            "Domain: 1pkkxupydfkq5y3d3k.top",
+            "Confidence: 92.9%",
+            "Suspicious TLD: top",
+            "Queried exactly once (typical of DGA rotation)"
+          ],
+          "src_ip": "192.168.1.50",
+          "dst_ip": "",
+          "packet_count": 1,
+          "estimated_bytes": "0 B"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.1.100",
+      "threat_score": 100.0,
+      "severity": "CRITICAL",
+      "categories": [
+        "C2",
+        "Exfiltration"
+      ],
+      "evidence": [
+        "C2 Beacon: 60 connections to 93.184.216.34:80 every ~25s (CV=0.045)",
+        "Exfil: 3.0 MB sent to 203.0.113.50:443"
+      ],
+      "findings": [
+        {
+          "src_ip": "192.168.1.100",
+          "dst_ip": "93.184.216.34",
+          "dst_port": 80,
+          "service": "HTTP",
+          "connection_count": 60,
+          "beacon_score": 91.0,
+          "severity": "CRITICAL",
+          "timing": {
+            "mean_interval_sec": 25.0,
+            "std_interval_sec": 1.12,
+            "cv_interval": 0.0447,
+            "min_interval_sec": 23.05,
+            "max_interval_sec": 27.41,
+            "formatted_period": "25.0s"
+          },
+          "payload": {
+            "mean_size_bytes": 0.0,
+            "size_cv": 999.0,
+            "unique_sizes": 1
+          },
+          "behavioral": {
+            "off_hours_ratio": 1.0,
+            "duration": "24.6m",
+            "total_bytes": "0 B",
+            "suspected_framework": null
+          },
+          "score_breakdown": {
+            "timing_score": 45.0,
+            "size_score": 18.0,
+            "behavioral_score": 28.0
+          },
+          "evidence": [
+            "Near-perfect periodicity: CV=0.0447 (< 0.05 = highly automated)",
+            "Beacon period: 25.0s (\u00b11.1s)",
+            "All 60 connections have identical payload size (0 bytes)",
+            "Predominantly off-hours activity: 100% of connections between 22:00 and 06:00",
+            "External destination IP: 93.184.216.34 (public)",
+            "Connection count: 60 connections over 24.6m"
+          ],
+          "first_seen": "2023-11-14 22:13:20 UTC",
+          "last_seen": "2023-11-14 22:37:56 UTC"
+        },
+        {
+          "type": "high_upload_ratio",
+          "src_ip": "192.168.1.100",
+          "dst_ip": "203.0.113.50",
+          "dst_port": 443,
+          "service": "HTTPS",
+          "severity": "HIGH",
+          "score": 60.0,
+          "bytes_out": "3.0 MB",
+          "bytes_in": "0 B",
+          "total_bytes": "3.0 MB",
+          "upload_ratio": "100.0%",
+          "packet_count": 2246,
+          "evidence": [
+            "Abnormal upload ratio: 100.0% outbound (3.0 MB out / 3.0 MB total)",
+            "Near-unidirectional upload (>95% outbound)",
+            "External destination: 203.0.113.50 (APNIC (Asia-Pacific))"
+          ]
+        }
+      ]
+    },
+    {
+      "ip": "192.168.1.75",
+      "threat_score": 100.0,
+      "severity": "CRITICAL",
+      "categories": [
+        "Exfiltration",
+        "Tunneling"
+      ],
+      "evidence": [
+        "DNS tunneling: evil-c2.net",
+        "DNS exfiltration: evil-c2.net"
+      ],
+      "findings": [
+        {
+          "type": "tunneling",
+          "domain": "evil-c2.net",
+          "severity": "CRITICAL",
+          "score": 100.0,
+          "evidence": [
+            "Long subdomain labels: 90 labels > 30 chars (max: 55)",
+            "High-entropy subdomains: 90 labels with entropy > 3.5 (max: 4.77)",
+            "Excessive TXT queries: 13 TXT queries to same domain (threshold: 10)",
+            "High query volume: 90 queries to evil-c2.net (threshold: 50)",
+            "Encoded subdomains: 90 Base32/Base64 encoded labels (estimated 2.4 KB of data)"
+          ],
+          "src_ip": "192.168.1.75",
+          "dst_ip": "",
+          "packet_count": 90,
+          "estimated_bytes": "2.4 KB"
+        },
+        {
+          "type": "exfiltration",
+          "domain": "evil-c2.net",
+          "severity": "HIGH",
+          "score": 65.26010107061737,
+          "evidence": [
+            "Estimated 2.9 KB encoded in DNS subdomains",
+            "High-frequency stream: 90 queries averaging 0.8s apart",
+            "High subdomain uniqueness: 91 unique labels (101% of queries have unique subs)"
+          ],
+          "src_ip": "192.168.1.75",
+          "dst_ip": "",
+          "packet_count": 90,
+          "estimated_bytes": "2.9 KB"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.1.200",
+      "threat_score": 97.2,
+      "severity": "CRITICAL",
+      "categories": [
+        "Reconnaissance"
+      ],
+      "evidence": [
+        "Recon: syn_scan (512 ports, 1 IPs)",
+        "Recon: xmas_scan (44 ports, 1 IPs)",
+        "Recon: icmp_sweep (0 ports, 25 IPs)"
+      ],
+      "findings": [
+        {
+          "scanner_ip": "192.168.1.200",
+          "scan_type": "syn_scan",
+          "severity": "CRITICAL",
+          "score": 90.0,
+          "target_ip": "192.168.1.1",
+          "unique_ports_hit": 512,
+          "unique_ips_hit": 1,
+          "top_ports": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "services_probed": [
+            "1/reserved/1",
+            "2/reserved/2",
+            "3/reserved/3",
+            "4/reserved/4",
+            "5/reserved/5",
+            "6/reserved/6",
+            "7/reserved/7",
+            "8/reserved/8",
+            "9/reserved/9",
+            "10/reserved/10"
+          ],
+          "packet_count": 512,
+          "evidence": [
+            "Syn Scan: 512 unique ports probed on 192.168.1.1",
+            "Large port sweep: 512 ports",
+            "High-value services probed: 22/SSH, 23/TELNET, 25/SMTP, 80/HTTP, 443/HTTPS, 445/SMB",
+            "Sequential port access pattern: 511/512 consecutive ports (automated tool signature)"
+          ],
+          "first_seen": "2023-11-14 22:13:40 UTC",
+          "last_seen": "2023-11-14 22:15:51 UTC",
+          "scan_pattern": "vertical"
+        },
+        {
+          "scanner_ip": "192.168.1.200",
+          "scan_type": "xmas_scan",
+          "severity": "CRITICAL",
+          "score": 90.0,
+          "target_ip": "192.168.1.5",
+          "unique_ports_hit": 44,
+          "unique_ips_hit": 1,
+          "top_ports": [
+            3,
+            21,
+            67,
+            81,
+            139,
+            152,
+            156,
+            193,
+            196,
+            209,
+            217,
+            240,
+            328,
+            406,
+            419,
+            445,
+            498,
+            515,
+            576,
+            620
+          ],
+          "services_probed": [
+            "3/reserved/3",
+            "21/FTP",
+            "67/DHCP-SERVER",
+            "81/reserved/81",
+            "139/NETBIOS-SSN",
+            "152/reserved/152",
+            "156/reserved/156",
+            "193/reserved/193",
+            "196/reserved/196",
+            "209/reserved/209"
+          ],
+          "packet_count": 44,
+          "evidence": [
+            "XMAS scan: 44 ports probed with FIN+PSH+URG flags on 192.168.1.5",
+            "XMAS scans are used to elicit RST from closed ports while bypassing some IDS"
+          ],
+          "first_seen": "2023-11-14 22:13:40 UTC",
+          "last_seen": "2023-11-14 22:15:51 UTC",
+          "scan_pattern": "vertical"
+        },
+        {
+          "scanner_ip": "192.168.1.200",
+          "scan_type": "icmp_sweep",
+          "severity": "CRITICAL",
+          "score": 80.0,
+          "target_ip": null,
+          "unique_ports_hit": 0,
+          "unique_ips_hit": 25,
+          "top_ports": [],
+          "services_probed": [],
+          "packet_count": 25,
+          "evidence": [
+            "ICMP sweep: 25 hosts pinged by 192.168.1.200",
+            "ICMP echo sweeps are used to discover live hosts on a network",
+            "Sample targets: 192.168.1.1, 192.168.1.10, 192.168.1.11, 192.168.1.12, 192.168.1.13"
+          ],
+          "first_seen": "2023-11-14 22:13:40 UTC",
+          "last_seen": "2023-11-14 22:15:51 UTC",
+          "scan_pattern": "horizontal"
+        }
+      ]
+    },
+    {
+      "ip": "192.168.1.90",
+      "threat_score": 52.5,
+      "severity": "MEDIUM",
+      "categories": [
+        "Anomaly"
+      ],
+      "evidence": [
+        "Protocol anomaly: icmp_tunneling"
+      ],
+      "findings": [
+        {
+          "type": "icmp_tunneling",
+          "description": "ICMP packets with unusually large payloads detected",
+          "severity": "HIGH",
+          "score": 75.0,
+          "src_ip": "192.168.1.90",
+          "dst_ip": "",
+          "port": 0,
+          "packet_count": 15,
+          "evidence": [
+            "Found 15 ICMP packets with payload > 100 bytes (max: 1157 bytes)",
+            "Normal ICMP echo requests contain 32-64 bytes of payload",
+            "Large ICMP payloads may indicate ICMP tunneling (e.g., ptunnel)",
+            "Top source: 192.168.1.90 (15 packets)"
+          ]
+        }
+      ]
+    }
+  ],
+  "top_c2_beacons": [
+    {
+      "src_ip": "192.168.1.50",
+      "dst_ip": "10.13.37.1",
+      "dst_port": 4444,
+      "service": "METASPLOIT",
+      "connection_count": 35,
+      "beacon_score": 100.0,
+      "severity": "CRITICAL",
+      "timing": {
+        "mean_interval_sec": 60.0,
+        "std_interval_sec": 0.26,
+        "cv_interval": 0.0043,
+        "min_interval_sec": 59.44,
+        "max_interval_sec": 60.5,
+        "formatted_period": "1.0m"
+      },
+      "payload": {
+        "mean_size_bytes": 0.0,
+        "size_cv": 999.0,
+        "unique_sizes": 1
+      },
+      "behavioral": {
+        "off_hours_ratio": 1.0,
+        "duration": "34.0m",
+        "total_bytes": "0 B",
+        "suspected_framework": "Metasploit"
+      },
+      "score_breakdown": {
+        "timing_score": 45.0,
+        "size_score": 18.0,
+        "behavioral_score": 40.0
+      },
+      "evidence": [
+        "Near-perfect periodicity: CV=0.0043 (< 0.05 = highly automated)",
+        "Beacon period: 1.0m (\u00b1255.6ms)",
+        "All 35 connections have identical payload size (0 bytes)",
+        "Suspicious destination port: 4444 (METASPLOIT - known C2/backdoor port)",
+        "Predominantly off-hours activity: 100% of connections between 22:00 and 06:00",
+        "Connection count: 35 connections over 34.0m"
+      ],
+      "first_seen": "2023-11-14 22:13:25 UTC",
+      "last_seen": "2023-11-14 22:47:25 UTC"
+    },
+    {
+      "src_ip": "192.168.1.100",
+      "dst_ip": "93.184.216.34",
+      "dst_port": 80,
+      "service": "HTTP",
+      "connection_count": 60,
+      "beacon_score": 91.0,
+      "severity": "CRITICAL",
+      "timing": {
+        "mean_interval_sec": 25.0,
+        "std_interval_sec": 1.12,
+        "cv_interval": 0.0447,
+        "min_interval_sec": 23.05,
+        "max_interval_sec": 27.41,
+        "formatted_period": "25.0s"
+      },
+      "payload": {
+        "mean_size_bytes": 0.0,
+        "size_cv": 999.0,
+        "unique_sizes": 1
+      },
+      "behavioral": {
+        "off_hours_ratio": 1.0,
+        "duration": "24.6m",
+        "total_bytes": "0 B",
+        "suspected_framework": null
+      },
+      "score_breakdown": {
+        "timing_score": 45.0,
+        "size_score": 18.0,
+        "behavioral_score": 28.0
+      },
+      "evidence": [
+        "Near-perfect periodicity: CV=0.0447 (< 0.05 = highly automated)",
+        "Beacon period: 25.0s (\u00b11.1s)",
+        "All 60 connections have identical payload size (0 bytes)",
+        "Predominantly off-hours activity: 100% of connections between 22:00 and 06:00",
+        "External destination IP: 93.184.216.34 (public)",
+        "Connection count: 60 connections over 24.6m"
+      ],
+      "first_seen": "2023-11-14 22:13:20 UTC",
+      "last_seen": "2023-11-14 22:37:56 UTC"
+    }
+  ],
+  "top_exfil_events": [
+    {
+      "type": "high_upload_ratio",
+      "src_ip": "192.168.1.100",
+      "dst_ip": "203.0.113.50",
+      "dst_port": 443,
+      "service": "HTTPS",
+      "severity": "HIGH",
+      "score": 60.0,
+      "bytes_out": "3.0 MB",
+      "bytes_in": "0 B",
+      "total_bytes": "3.0 MB",
+      "upload_ratio": "100.0%",
+      "packet_count": 2246,
+      "evidence": [
+        "Abnormal upload ratio: 100.0% outbound (3.0 MB out / 3.0 MB total)",
+        "Near-unidirectional upload (>95% outbound)",
+        "External destination: 203.0.113.50 (APNIC (Asia-Pacific))"
+      ]
+    }
+  ],
+  "top_scan_events": [
+    {
+      "scanner_ip": "192.168.1.200",
+      "scan_type": "syn_scan",
+      "severity": "CRITICAL",
+      "score": 90.0,
+      "target_ip": "192.168.1.1",
+      "unique_ports_hit": 512,
+      "unique_ips_hit": 1,
+      "top_ports": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "services_probed": [
+        "1/reserved/1",
+        "2/reserved/2",
+        "3/reserved/3",
+        "4/reserved/4",
+        "5/reserved/5",
+        "6/reserved/6",
+        "7/reserved/7",
+        "8/reserved/8",
+        "9/reserved/9",
+        "10/reserved/10"
+      ],
+      "packet_count": 512,
+      "evidence": [
+        "Syn Scan: 512 unique ports probed on 192.168.1.1",
+        "Large port sweep: 512 ports",
+        "High-value services probed: 22/SSH, 23/TELNET, 25/SMTP, 80/HTTP, 443/HTTPS, 445/SMB",
+        "Sequential port access pattern: 511/512 consecutive ports (automated tool signature)"
+      ],
+      "first_seen": "2023-11-14 22:13:40 UTC",
+      "last_seen": "2023-11-14 22:15:51 UTC",
+      "scan_pattern": "vertical"
+    },
+    {
+      "scanner_ip": "192.168.1.200",
+      "scan_type": "xmas_scan",
+      "severity": "CRITICAL",
+      "score": 90.0,
+      "target_ip": "192.168.1.5",
+      "unique_ports_hit": 44,
+      "unique_ips_hit": 1,
+      "top_ports": [
+        3,
+        21,
+        67,
+        81,
+        139,
+        152,
+        156,
+        193,
+        196,
+        209,
+        217,
+        240,
+        328,
+        406,
+        419,
+        445,
+        498,
+        515,
+        576,
+        620
+      ],
+      "services_probed": [
+        "3/reserved/3",
+        "21/FTP",
+        "67/DHCP-SERVER",
+        "81/reserved/81",
+        "139/NETBIOS-SSN",
+        "152/reserved/152",
+        "156/reserved/156",
+        "193/reserved/193",
+        "196/reserved/196",
+        "209/reserved/209"
+      ],
+      "packet_count": 44,
+      "evidence": [
+        "XMAS scan: 44 ports probed with FIN+PSH+URG flags on 192.168.1.5",
+        "XMAS scans are used to elicit RST from closed ports while bypassing some IDS"
+      ],
+      "first_seen": "2023-11-14 22:13:40 UTC",
+      "last_seen": "2023-11-14 22:15:51 UTC",
+      "scan_pattern": "vertical"
+    },
+    {
+      "scanner_ip": "192.168.1.200",
+      "scan_type": "icmp_sweep",
+      "severity": "CRITICAL",
+      "score": 80.0,
+      "target_ip": null,
+      "unique_ports_hit": 0,
+      "unique_ips_hit": 25,
+      "top_ports": [],
+      "services_probed": [],
+      "packet_count": 25,
+      "evidence": [
+        "ICMP sweep: 25 hosts pinged by 192.168.1.200",
+        "ICMP echo sweeps are used to discover live hosts on a network",
+        "Sample targets: 192.168.1.1, 192.168.1.10, 192.168.1.11, 192.168.1.12, 192.168.1.13"
+      ],
+      "first_seen": "2023-11-14 22:13:40 UTC",
+      "last_seen": "2023-11-14 22:15:51 UTC",
+      "scan_pattern": "horizontal"
+    }
+  ],
+  "top_dns_findings": [
+    {
+      "type": "tunneling",
+      "domain": "evil-c2.net",
+      "severity": "CRITICAL",
+      "score": 100.0,
+      "evidence": [
+        "Long subdomain labels: 90 labels > 30 chars (max: 55)",
+        "High-entropy subdomains: 90 labels with entropy > 3.5 (max: 4.77)",
+        "Excessive TXT queries: 13 TXT queries to same domain (threshold: 10)",
+        "High query volume: 90 queries to evil-c2.net (threshold: 50)",
+        "Encoded subdomains: 90 Base32/Base64 encoded labels (estimated 2.4 KB of data)"
+      ],
+      "src_ip": "192.168.1.75",
+      "dst_ip": "",
+      "packet_count": 90,
+      "estimated_bytes": "2.4 KB"
+    },
+    {
+      "type": "dga",
+      "domain": "622s56pnmpvxcywxwcp.ga",
+      "severity": "CRITICAL",
+      "score": 90.0,
+      "evidence": [
+        "DGA indicator: high_consonant_ratio:1.00",
+        "Domain: 622s56pnmpvxcywxwcp.ga",
+        "Confidence: 100.0%",
+        "Suspicious TLD: ga",
+        "Queried exactly once (typical of DGA rotation)"
+      ],
+      "src_ip": "192.168.1.50",
+      "dst_ip": "",
+      "packet_count": 1,
+      "estimated_bytes": "0 B"
+    },
+    {
+      "type": "dga",
+      "domain": "coh47kw69yu3fhmum22pyw.xyz",
+      "severity": "HIGH",
+      "score": 74.796,
+      "evidence": [
+        "DGA indicator: high_entropy:3.91",
+        "Domain: coh47kw69yu3fhmum22pyw.xyz",
+        "Confidence: 78.3%",
+        "Suspicious TLD: xyz",
+        "Queried exactly once (typical of DGA rotation)"
+      ],
+      "src_ip": "192.168.1.50",
+      "dst_ip": "",
+      "packet_count": 1,
+      "estimated_bytes": "0 B"
+    },
+    {
+      "type": "dga",
+      "domain": "w7ubux306bjvr01c.xyz",
+      "severity": "HIGH",
+      "score": 70.75,
+      "evidence": [
+        "DGA indicator: high_entropy:3.62",
+        "Domain: w7ubux306bjvr01c.xyz",
+        "Confidence: 72.5%",
+        "Suspicious TLD: xyz",
+        "Queried exactly once (typical of DGA rotation)"
+      ],
+      "src_ip": "192.168.1.50",
+      "dst_ip": "",
+      "packet_count": 1,
+      "estimated_bytes": "0 B"
+    },
+    {
+      "type": "dga",
+      "domain": "rc93c02hktwpyoksljkn5.tk",
+      "severity": "HIGH",
+      "score": 76.9898,
+      "evidence": [
+        "DGA indicator: high_entropy:4.07",
+        "Domain: rc93c02hktwpyoksljkn5.tk",
+        "Confidence: 81.4%",
+        "Suspicious TLD: tk",
+        "Queried exactly once (typical of DGA rotation)"
+      ],
+      "src_ip": "192.168.1.50",
+      "dst_ip": "",
+      "packet_count": 1,
+      "estimated_bytes": "0 B"
+    }
+  ],
+  "protocol_anomalies": [
+    {
+      "type": "icmp_tunneling",
+      "description": "ICMP packets with unusually large payloads detected",
+      "severity": "HIGH",
+      "score": 75.0,
+      "src_ip": "192.168.1.90",
+      "dst_ip": "",
+      "port": 0,
+      "packet_count": 15,
+      "evidence": [
+        "Found 15 ICMP packets with payload > 100 bytes (max: 1157 bytes)",
+        "Normal ICMP echo requests contain 32-64 bytes of payload",
+        "Large ICMP payloads may indicate ICMP tunneling (e.g., ptunnel)",
+        "Top source: 192.168.1.90 (15 packets)"
+      ]
+    },
+    {
+      "type": "protocol_on_nonstandard_port",
+      "description": "HTTP traffic on non-standard ports: [49395, 49423, 49539, 50159, 50438, 50533, 50540, 50715, 51410, 52191, 52248, 52276, 52768, 52816, 53120, 53498, 53744, 54272, 54796, 54949, 55063, 55256, 55320, 55549, 55618, 56413, 56578, 56721, 56740, 56971, 57578, 57635, 57856, 58302, 58613, 59164, 59186, 59371, 59625, 59679, 60070, 60482, 60755, 60931, 61131, 61676, 61707, 61825, 62083, 63416, 63427, 63687, 63811, 64030, 64045, 64217, 64380, 65016, 65078, 65265]",
+      "severity": "MEDIUM",
+      "score": 50.0,
+      "src_ip": "",
+      "dst_ip": "",
+      "port": 0,
+      "packet_count": 60,
+      "evidence": [
+        "HTTP traffic detected on 60 non-standard ports",
+        "Ports: [49395, 49423, 49539, 50159, 50438, 50533, 50540, 50715, 51410, 52191, 52248, 52276, 52768, 52816, 53120, 53498, 53744, 54272, 54796, 54949, 55063, 55256, 55320, 55549, 55618, 56413, 56578, 56721, 56740, 56971, 57578, 57635, 57856, 58302, 58613, 59164, 59186, 59371, 59625, 59679, 60070, 60482, 60755, 60931, 61131, 61676, 61707, 61825, 62083, 63416, 63427, 63687, 63811, 64030, 64045, 64217, 64380, 65016, 65078, 65265]",
+        "This may indicate HTTP C2 traffic evading port-based filtering"
+      ]
+    }
+  ],
+  "dns_analysis": {
+    "summary": {
+      "total_dns_packets": 200,
+      "unique_domains": 40,
+      "unique_resolvers": 1,
+      "total_estimated_exfil_bytes": 2949,
+      "findings_count": 32
+    },
+    "findings": [
+      {
+        "type": "tunneling",
+        "domain": "evil-c2.net",
+        "severity": "CRITICAL",
+        "score": 100.0,
+        "evidence": [
+          "Long subdomain labels: 90 labels > 30 chars (max: 55)",
+          "High-entropy subdomains: 90 labels with entropy > 3.5 (max: 4.77)",
+          "Excessive TXT queries: 13 TXT queries to same domain (threshold: 10)",
+          "High query volume: 90 queries to evil-c2.net (threshold: 50)",
+          "Encoded subdomains: 90 Base32/Base64 encoded labels (estimated 2.4 KB of data)"
+        ],
+        "src_ip": "192.168.1.75",
+        "dst_ip": "",
+        "packet_count": 90,
+        "estimated_bytes": "2.4 KB"
+      },
+      {
+        "type": "dga",
+        "domain": "622s56pnmpvxcywxwcp.ga",
+        "severity": "CRITICAL",
+        "score": 90.0,
+        "evidence": [
+          "DGA indicator: high_consonant_ratio:1.00",
+          "Domain: 622s56pnmpvxcywxwcp.ga",
+          "Confidence: 100.0%",
+          "Suspicious TLD: ga",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "8s0rvgpszp2zzxd.ga",
+        "severity": "CRITICAL",
+        "score": 90.0,
+        "evidence": [
+          "DGA indicator: high_consonant_ratio:1.00",
+          "Domain: 8s0rvgpszp2zzxd.ga",
+          "Confidence: 100.0%",
+          "Suspicious TLD: ga",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "yc90hrvbm92d.xyz",
+        "severity": "CRITICAL",
+        "score": 90.0,
+        "evidence": [
+          "DGA indicator: high_consonant_ratio:1.00",
+          "Domain: yc90hrvbm92d.xyz",
+          "Confidence: 100.0%",
+          "Suspicious TLD: xyz",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "sxdhs4wjz7dfv.tk",
+        "severity": "CRITICAL",
+        "score": 90.0,
+        "evidence": [
+          "DGA indicator: high_consonant_ratio:1.00",
+          "Domain: sxdhs4wjz7dfv.tk",
+          "Confidence: 100.0%",
+          "Suspicious TLD: tk",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "1pkkxupydfkq5y3d3k.top",
+        "severity": "CRITICAL",
+        "score": 85.0,
+        "evidence": [
+          "DGA indicator: high_consonant_ratio:0.93",
+          "Domain: 1pkkxupydfkq5y3d3k.top",
+          "Confidence: 92.9%",
+          "Suspicious TLD: top",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "bn2zfruy2r8q.tk",
+        "severity": "CRITICAL",
+        "score": 82.22222222222223,
+        "evidence": [
+          "DGA indicator: high_consonant_ratio:0.89",
+          "Domain: bn2zfruy2r8q.tk",
+          "Confidence: 88.9%",
+          "Suspicious TLD: tk",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "77t83kr9zpyuy.ml",
+        "severity": "CRITICAL",
+        "score": 81.25,
+        "evidence": [
+          "DGA indicator: high_consonant_ratio:0.88",
+          "Domain: 77t83kr9zpyuy.ml",
+          "Confidence: 87.5%",
+          "Suspicious TLD: ml",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "2zlkyutvdlwjkku.tk",
+        "severity": "CRITICAL",
+        "score": 80.0,
+        "evidence": [
+          "DGA indicator: high_consonant_ratio:0.86",
+          "Domain: 2zlkyutvdlwjkku.tk",
+          "Confidence: 85.7%",
+          "Suspicious TLD: tk",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "3mom376rq51pclnht9cyuu.ml",
+        "severity": "HIGH",
+        "score": 77.34119999999999,
+        "evidence": [
+          "DGA indicator: high_entropy:4.10",
+          "Domain: 3mom376rq51pclnht9cyuu.ml",
+          "Confidence: 81.9%",
+          "Suspicious TLD: ml",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "rc93c02hktwpyoksljkn5.tk",
+        "severity": "HIGH",
+        "score": 76.9898,
+        "evidence": [
+          "DGA indicator: high_entropy:4.07",
+          "Domain: rc93c02hktwpyoksljkn5.tk",
+          "Confidence: 81.4%",
+          "Suspicious TLD: tk",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "o8dny0hj1ops0q9044xblw.xyz",
+        "severity": "HIGH",
+        "score": 76.86099999999999,
+        "evidence": [
+          "DGA indicator: high_entropy:4.06",
+          "Domain: o8dny0hj1ops0q9044xblw.xyz",
+          "Confidence: 81.2%",
+          "Suspicious TLD: xyz",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "zpo901s761k45tqbfb17rj.ga",
+        "severity": "HIGH",
+        "score": 76.86099999999999,
+        "evidence": [
+          "DGA indicator: high_entropy:4.06",
+          "Domain: zpo901s761k45tqbfb17rj.ga",
+          "Confidence: 81.2%",
+          "Suspicious TLD: ga",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "5ucydh2499w3vxzs7t.tk",
+        "severity": "HIGH",
+        "score": 76.82319999999999,
+        "evidence": [
+          "DGA indicator: high_entropy:4.06",
+          "Domain: 5ucydh2499w3vxzs7t.tk",
+          "Confidence: 81.2%",
+          "Suspicious TLD: tk",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "cm27c24n3kj2w4rjp9q8f1.xyz",
+        "severity": "HIGH",
+        "score": 75.58840000000001,
+        "evidence": [
+          "DGA indicator: high_entropy:3.97",
+          "Domain: cm27c24n3kj2w4rjp9q8f1.xyz",
+          "Confidence: 79.4%",
+          "Suspicious TLD: xyz",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "xoskzz06fcq6cvxl2ntxrm.top",
+        "severity": "HIGH",
+        "score": 75.58840000000001,
+        "evidence": [
+          "DGA indicator: high_entropy:3.97",
+          "Domain: xoskzz06fcq6cvxl2ntxrm.top",
+          "Confidence: 79.4%",
+          "Suspicious TLD: top",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "coh47kw69yu3fhmum22pyw.xyz",
+        "severity": "HIGH",
+        "score": 74.796,
+        "evidence": [
+          "DGA indicator: high_entropy:3.91",
+          "Domain: coh47kw69yu3fhmum22pyw.xyz",
+          "Confidence: 78.3%",
+          "Suspicious TLD: xyz",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "jlmng9vdpjk4ug11qo4kdt.tk",
+        "severity": "HIGH",
+        "score": 74.796,
+        "evidence": [
+          "DGA indicator: high_entropy:3.91",
+          "Domain: jlmng9vdpjk4ug11qo4kdt.tk",
+          "Confidence: 78.3%",
+          "Suspicious TLD: tk",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "d2fboqln9m7w6ofpz.top",
+        "severity": "HIGH",
+        "score": 73.9308,
+        "evidence": [
+          "DGA indicator: high_entropy:3.85",
+          "Domain: d2fboqln9m7w6ofpz.top",
+          "Confidence: 77.0%",
+          "Suspicious TLD: top",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "sxtoc24xm0gn673mqg.ml",
+        "severity": "HIGH",
+        "score": 73.7124,
+        "evidence": [
+          "DGA indicator: high_entropy:3.84",
+          "Domain: sxtoc24xm0gn673mqg.ml",
+          "Confidence: 76.7%",
+          "Suspicious TLD: ml",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "yosg32k0uo97l2mn.top",
+        "severity": "HIGH",
+        "score": 72.5,
+        "evidence": [
+          "DGA indicator: high_entropy:3.75",
+          "Domain: yosg32k0uo97l2mn.top",
+          "Confidence: 75.0%",
+          "Suspicious TLD: top",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "cofudnxusr1fgph22.xyz",
+        "severity": "HIGH",
+        "score": 72.283,
+        "evidence": [
+          "DGA indicator: high_entropy:3.73",
+          "Domain: cofudnxusr1fgph22.xyz",
+          "Confidence: 74.7%",
+          "Suspicious TLD: xyz",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "623flzm24pvclop9wzw.ga",
+        "severity": "HIGH",
+        "score": 72.10239999999999,
+        "evidence": [
+          "DGA indicator: high_entropy:3.72",
+          "Domain: 623flzm24pvclop9wzw.ga",
+          "Confidence: 74.4%",
+          "Suspicious TLD: ga",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "1795yxxn3k3hrd7fxhc.ga",
+        "severity": "HIGH",
+        "score": 71.54660000000001,
+        "evidence": [
+          "DGA indicator: high_entropy:3.68",
+          "Domain: 1795yxxn3k3hrd7fxhc.ga",
+          "Confidence: 73.6%",
+          "Suspicious TLD: ga",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "mtn57b8lwm2gp9.tk",
+        "severity": "HIGH",
+        "score": 71.303,
+        "evidence": [
+          "DGA indicator: high_entropy:3.66",
+          "Domain: mtn57b8lwm2gp9.tk",
+          "Confidence: 73.3%",
+          "Suspicious TLD: tk",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "utyvk03mv5q2rzu.xyz",
+        "severity": "HIGH",
+        "score": 70.9628,
+        "evidence": [
+          "DGA indicator: high_entropy:3.64",
+          "Domain: utyvk03mv5q2rzu.xyz",
+          "Confidence: 72.8%",
+          "Suspicious TLD: xyz",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "w7ubux306bjvr01c.xyz",
+        "severity": "HIGH",
+        "score": 70.75,
+        "evidence": [
+          "DGA indicator: high_entropy:3.62",
+          "Domain: w7ubux306bjvr01c.xyz",
+          "Confidence: 72.5%",
+          "Suspicious TLD: xyz",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "v3nxkz0q95xxd9b0zynbb.xyz",
+        "severity": "HIGH",
+        "score": 69.819,
+        "evidence": [
+          "DGA indicator: high_entropy:3.56",
+          "Domain: v3nxkz0q95xxd9b0zynbb.xyz",
+          "Confidence: 71.2%",
+          "Suspicious TLD: xyz",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "d7q6kxwqhpo7c7hqzsx.top",
+        "severity": "HIGH",
+        "score": 69.51660000000001,
+        "evidence": [
+          "DGA indicator: high_entropy:3.54",
+          "Domain: d7q6kxwqhpo7c7hqzsx.top",
+          "Confidence: 70.7%",
+          "Suspicious TLD: top",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "jkyodstuby8jbmby9f.ga",
+        "severity": "HIGH",
+        "score": 69.42699999999999,
+        "evidence": [
+          "DGA indicator: high_entropy:3.53",
+          "Domain: jkyodstuby8jbmby9f.ga",
+          "Confidence: 70.6%",
+          "Suspicious TLD: ga",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "dga",
+        "domain": "ktwlk0uvpvh3o1.tk",
+        "severity": "HIGH",
+        "score": 69.3024,
+        "evidence": [
+          "DGA indicator: high_entropy:3.52",
+          "Domain: ktwlk0uvpvh3o1.tk",
+          "Confidence: 70.4%",
+          "Suspicious TLD: tk",
+          "Queried exactly once (typical of DGA rotation)"
+        ],
+        "src_ip": "192.168.1.50",
+        "dst_ip": "",
+        "packet_count": 1,
+        "estimated_bytes": "0 B"
+      },
+      {
+        "type": "exfiltration",
+        "domain": "evil-c2.net",
+        "severity": "HIGH",
+        "score": 65.26010107061737,
+        "evidence": [
+          "Estimated 2.9 KB encoded in DNS subdomains",
+          "High-frequency stream: 90 queries averaging 0.8s apart",
+          "High subdomain uniqueness: 91 unique labels (101% of queries have unique subs)"
+        ],
+        "src_ip": "192.168.1.75",
+        "dst_ip": "",
+        "packet_count": 90,
+        "estimated_bytes": "2.9 KB"
+      }
+    ],
+    "top_queried_domains": [
+      [
+        "evil-c2.net",
+        90
+      ],
+      [
+        "googleapis.com",
+        18
+      ],
+      [
+        "google.com",
+        14
+      ],
+      [
+        "youtube.com",
+        10
+      ],
+      [
+        "apple.com",
+        10
+      ],
+      [
+        "microsoft.com",
+        9
+      ],
+      [
+        "windowsupdate.com",
+        6
+      ],
+      [
+        "cloudflare.com",
+        6
+      ],
+      [
+        "gmail.com",
+        4
+      ],
+      [
+        "github.com",
+        3
+      ]
+    ],
+    "dga_candidates": [
+      [
+        "622s56pnmpvxcywxwcp.ga",
+        90.0
+      ],
+      [
+        "coh47kw69yu3fhmum22pyw.xyz",
+        74.796
+      ],
+      [
+        "w7ubux306bjvr01c.xyz",
+        70.75
+      ],
+      [
+        "rc93c02hktwpyoksljkn5.tk",
+        76.99
+      ],
+      [
+        "bn2zfruy2r8q.tk",
+        82.222
+      ],
+      [
+        "sxtoc24xm0gn673mqg.ml",
+        73.712
+      ],
+      [
+        "5ucydh2499w3vxzs7t.tk",
+        76.823
+      ],
+      [
+        "77t83kr9zpyuy.ml",
+        81.25
+      ],
+      [
+        "1pkkxupydfkq5y3d3k.top",
+        85.0
+      ],
+      [
+        "3mom376rq51pclnht9cyuu.ml",
+        77.341
+      ]
+    ]
+  },
+  "beacon_analysis": {
+    "summary": {
+      "total_connections_analyzed": 606,
+      "unique_hosts_analyzed": 513,
+      "beacon_candidates_found": 2,
+      "high_confidence_beacons": 2
+    },
+    "beacons": [
+      {
+        "src_ip": "192.168.1.50",
+        "dst_ip": "10.13.37.1",
+        "dst_port": 4444,
+        "service": "METASPLOIT",
+        "connection_count": 35,
+        "beacon_score": 100.0,
+        "severity": "CRITICAL",
+        "timing": {
+          "mean_interval_sec": 60.0,
+          "std_interval_sec": 0.26,
+          "cv_interval": 0.0043,
+          "min_interval_sec": 59.44,
+          "max_interval_sec": 60.5,
+          "formatted_period": "1.0m"
+        },
+        "payload": {
+          "mean_size_bytes": 0.0,
+          "size_cv": 999.0,
+          "unique_sizes": 1
+        },
+        "behavioral": {
+          "off_hours_ratio": 1.0,
+          "duration": "34.0m",
+          "total_bytes": "0 B",
+          "suspected_framework": "Metasploit"
+        },
+        "score_breakdown": {
+          "timing_score": 45.0,
+          "size_score": 18.0,
+          "behavioral_score": 40.0
+        },
+        "evidence": [
+          "Near-perfect periodicity: CV=0.0043 (< 0.05 = highly automated)",
+          "Beacon period: 1.0m (\u00b1255.6ms)",
+          "All 35 connections have identical payload size (0 bytes)",
+          "Suspicious destination port: 4444 (METASPLOIT - known C2/backdoor port)",
+          "Predominantly off-hours activity: 100% of connections between 22:00 and 06:00",
+          "Connection count: 35 connections over 34.0m"
+        ],
+        "first_seen": "2023-11-14 22:13:25 UTC",
+        "last_seen": "2023-11-14 22:47:25 UTC"
+      },
+      {
+        "src_ip": "192.168.1.100",
+        "dst_ip": "93.184.216.34",
+        "dst_port": 80,
+        "service": "HTTP",
+        "connection_count": 60,
+        "beacon_score": 91.0,
+        "severity": "CRITICAL",
+        "timing": {
+          "mean_interval_sec": 25.0,
+          "std_interval_sec": 1.12,
+          "cv_interval": 0.0447,
+          "min_interval_sec": 23.05,
+          "max_interval_sec": 27.41,
+          "formatted_period": "25.0s"
+        },
+        "payload": {
+          "mean_size_bytes": 0.0,
+          "size_cv": 999.0,
+          "unique_sizes": 1
+        },
+        "behavioral": {
+          "off_hours_ratio": 1.0,
+          "duration": "24.6m",
+          "total_bytes": "0 B",
+          "suspected_framework": null
+        },
+        "score_breakdown": {
+          "timing_score": 45.0,
+          "size_score": 18.0,
+          "behavioral_score": 28.0
+        },
+        "evidence": [
+          "Near-perfect periodicity: CV=0.0447 (< 0.05 = highly automated)",
+          "Beacon period: 25.0s (\u00b11.1s)",
+          "All 60 connections have identical payload size (0 bytes)",
+          "Predominantly off-hours activity: 100% of connections between 22:00 and 06:00",
+          "External destination IP: 93.184.216.34 (public)",
+          "Connection count: 60 connections over 24.6m"
+        ],
+        "first_seen": "2023-11-14 22:13:20 UTC",
+        "last_seen": "2023-11-14 22:37:56 UTC"
+      }
+    ]
+  },
+  "exfil_analysis": {
+    "summary": {
+      "total_bytes_out": "3.0 MB",
+      "total_bytes_in": "6.0 KB",
+      "findings_count": 1
+    },
+    "findings": [
+      {
+        "type": "high_upload_ratio",
+        "src_ip": "192.168.1.100",
+        "dst_ip": "203.0.113.50",
+        "dst_port": 443,
+        "service": "HTTPS",
+        "severity": "HIGH",
+        "score": 60.0,
+        "bytes_out": "3.0 MB",
+        "bytes_in": "0 B",
+        "total_bytes": "3.0 MB",
+        "upload_ratio": "100.0%",
+        "packet_count": 2246,
+        "evidence": [
+          "Abnormal upload ratio: 100.0% outbound (3.0 MB out / 3.0 MB total)",
+          "Near-unidirectional upload (>95% outbound)",
+          "External destination: 203.0.113.50 (APNIC (Asia-Pacific))"
+        ]
+      }
+    ],
+    "top_sources": [
+      [
+        "192.168.1.100",
+        "3.0 MB"
+      ],
+      [
+        "192.168.1.90",
+        "12.5 KB"
+      ],
+      [
+        "192.168.1.75",
+        "7.1 KB"
+      ],
+      [
+        "192.168.1.50",
+        "1.1 KB"
+      ]
+    ],
+    "top_destinations": [
+      [
+        "203.0.113.50",
+        "3.0 MB"
+      ],
+      [
+        "198.51.100.10",
+        "12.5 KB"
+      ],
+      [
+        "8.8.8.8",
+        "10.9 KB"
+      ],
+      [
+        "93.184.216.34",
+        "9.9 KB"
+      ]
+    ]
+  },
+  "scan_analysis": {
+    "summary": {
+      "total_packets_analyzed": 3298,
+      "scan_findings": 3,
+      "unique_scanners": 1
+    },
+    "findings": [
+      {
+        "scanner_ip": "192.168.1.200",
+        "scan_type": "syn_scan",
+        "severity": "CRITICAL",
+        "score": 90.0,
+        "target_ip": "192.168.1.1",
+        "unique_ports_hit": 512,
+        "unique_ips_hit": 1,
+        "top_ports": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ],
+        "services_probed": [
+          "1/reserved/1",
+          "2/reserved/2",
+          "3/reserved/3",
+          "4/reserved/4",
+          "5/reserved/5",
+          "6/reserved/6",
+          "7/reserved/7",
+          "8/reserved/8",
+          "9/reserved/9",
+          "10/reserved/10"
+        ],
+        "packet_count": 512,
+        "evidence": [
+          "Syn Scan: 512 unique ports probed on 192.168.1.1",
+          "Large port sweep: 512 ports",
+          "High-value services probed: 22/SSH, 23/TELNET, 25/SMTP, 80/HTTP, 443/HTTPS, 445/SMB",
+          "Sequential port access pattern: 511/512 consecutive ports (automated tool signature)"
+        ],
+        "first_seen": "2023-11-14 22:13:40 UTC",
+        "last_seen": "2023-11-14 22:15:51 UTC",
+        "scan_pattern": "vertical"
+      },
+      {
+        "scanner_ip": "192.168.1.200",
+        "scan_type": "xmas_scan",
+        "severity": "CRITICAL",
+        "score": 90.0,
+        "target_ip": "192.168.1.5",
+        "unique_ports_hit": 44,
+        "unique_ips_hit": 1,
+        "top_ports": [
+          3,
+          21,
+          67,
+          81,
+          139,
+          152,
+          156,
+          193,
+          196,
+          209,
+          217,
+          240,
+          328,
+          406,
+          419,
+          445,
+          498,
+          515,
+          576,
+          620
+        ],
+        "services_probed": [
+          "3/reserved/3",
+          "21/FTP",
+          "67/DHCP-SERVER",
+          "81/reserved/81",
+          "139/NETBIOS-SSN",
+          "152/reserved/152",
+          "156/reserved/156",
+          "193/reserved/193",
+          "196/reserved/196",
+          "209/reserved/209"
+        ],
+        "packet_count": 44,
+        "evidence": [
+          "XMAS scan: 44 ports probed with FIN+PSH+URG flags on 192.168.1.5",
+          "XMAS scans are used to elicit RST from closed ports while bypassing some IDS"
+        ],
+        "first_seen": "2023-11-14 22:13:40 UTC",
+        "last_seen": "2023-11-14 22:15:51 UTC",
+        "scan_pattern": "vertical"
+      },
+      {
+        "scanner_ip": "192.168.1.200",
+        "scan_type": "icmp_sweep",
+        "severity": "CRITICAL",
+        "score": 80.0,
+        "target_ip": null,
+        "unique_ports_hit": 0,
+        "unique_ips_hit": 25,
+        "top_ports": [],
+        "services_probed": [],
+        "packet_count": 25,
+        "evidence": [
+          "ICMP sweep: 25 hosts pinged by 192.168.1.200",
+          "ICMP echo sweeps are used to discover live hosts on a network",
+          "Sample targets: 192.168.1.1, 192.168.1.10, 192.168.1.11, 192.168.1.12, 192.168.1.13"
+        ],
+        "first_seen": "2023-11-14 22:13:40 UTC",
+        "last_seen": "2023-11-14 22:15:51 UTC",
+        "scan_pattern": "horizontal"
+      }
+    ]
+  },
+  "protocol_analysis": {
+    "summary": {
+      "total_packets": 3298,
+      "total_bytes": "3.2 MB",
+      "tcp_percentage": "92.7%",
+      "udp_percentage": "6.1%",
+      "icmp_percentage": "1.2%",
+      "encrypted_percentage": "97.1%",
+      "dns_over_tcp_count": 0,
+      "icmp_large_payload_count": 15
+    },
+    "protocol_breakdown": {
+      "tcp": {
+        "packets": 3058,
+        "bytes": "3.2 MB",
+        "avg_size": "1088 bytes"
+      },
+      "udp": {
+        "packets": 200,
+        "bytes": "19.1 KB",
+        "avg_size": "98 bytes"
+      },
+      "icmp": {
+        "packets": 40,
+        "bytes": "14.3 KB"
+      }
+    },
+    "top_dst_ports": [
+      {
+        "port": 443,
+        "count": 2247,
+        "service": "HTTPS"
+      },
+      {
+        "port": 53,
+        "count": 201,
+        "service": "DNS"
+      },
+      {
+        "port": 80,
+        "count": 121,
+        "service": "HTTP"
+      },
+      {
+        "port": 4444,
+        "count": 70,
+        "service": "METASPLOIT"
+      },
+      {
+        "port": 81,
+        "count": 3,
+        "service": "reserved/81"
+      },
+      {
+        "port": 406,
+        "count": 3,
+        "service": "reserved/406"
+      },
+      {
+        "port": 3,
+        "count": 2,
+        "service": "reserved/3"
+      },
+      {
+        "port": 21,
+        "count": 2,
+        "service": "FTP"
+      },
+      {
+        "port": 67,
+        "count": 2,
+        "service": "DHCP-SERVER"
+      },
+      {
+        "port": 139,
+        "count": 2,
+        "service": "NETBIOS-SSN"
+      },
+      {
+        "port": 152,
+        "count": 2,
+        "service": "reserved/152"
+      },
+      {
+        "port": 156,
+        "count": 2,
+        "service": "reserved/156"
+      },
+      {
+        "port": 193,
+        "count": 2,
+        "service": "reserved/193"
+      },
+      {
+        "port": 196,
+        "count": 2,
+        "service": "reserved/196"
+      },
+      {
+        "port": 209,
+        "count": 2,
+        "service": "reserved/209"
+      }
+    ],
+    "anomalies": [
+      {
+        "type": "icmp_tunneling",
+        "description": "ICMP packets with unusually large payloads detected",
+        "severity": "HIGH",
+        "score": 75.0,
+        "src_ip": "192.168.1.90",
+        "dst_ip": "",
+        "port": 0,
+        "packet_count": 15,
+        "evidence": [
+          "Found 15 ICMP packets with payload > 100 bytes (max: 1157 bytes)",
+          "Normal ICMP echo requests contain 32-64 bytes of payload",
+          "Large ICMP payloads may indicate ICMP tunneling (e.g., ptunnel)",
+          "Top source: 192.168.1.90 (15 packets)"
+        ]
+      },
+      {
+        "type": "protocol_on_nonstandard_port",
+        "description": "HTTP traffic on non-standard ports: [49395, 49423, 49539, 50159, 50438, 50533, 50540, 50715, 51410, 52191, 52248, 52276, 52768, 52816, 53120, 53498, 53744, 54272, 54796, 54949, 55063, 55256, 55320, 55549, 55618, 56413, 56578, 56721, 56740, 56971, 57578, 57635, 57856, 58302, 58613, 59164, 59186, 59371, 59625, 59679, 60070, 60482, 60755, 60931, 61131, 61676, 61707, 61825, 62083, 63416, 63427, 63687, 63811, 64030, 64045, 64217, 64380, 65016, 65078, 65265]",
+        "severity": "MEDIUM",
+        "score": 50.0,
+        "src_ip": "",
+        "dst_ip": "",
+        "port": 0,
+        "packet_count": 60,
+        "evidence": [
+          "HTTP traffic detected on 60 non-standard ports",
+          "Ports: [49395, 49423, 49539, 50159, 50438, 50533, 50540, 50715, 51410, 52191, 52248, 52276, 52768, 52816, 53120, 53498, 53744, 54272, 54796, 54949, 55063, 55256, 55320, 55549, 55618, 56413, 56578, 56721, 56740, 56971, 57578, 57635, 57856, 58302, 58613, 59164, 59186, 59371, 59625, 59679, 60070, 60482, 60755, 60931, 61131, 61676, 61707, 61825, 62083, 63416, 63427, 63687, 63811, 64030, 64045, 64217, 64380, 65016, 65078, 65265]",
+          "This may indicate HTTP C2 traffic evading port-based filtering"
+        ]
+      }
+    ]
+  },
+  "connection_analysis": {
+    "summary": {
+      "total_tcp_sessions": 624,
+      "complete_sessions": 0,
+      "half_open_sessions": 573,
+      "reset_sessions": 0,
+      "long_lived_sessions": 1,
+      "avg_session_duration": "35.9s",
+      "udp_flows": 200
+    },
+    "top_sources": [
+      [
+        "192.168.1.200",
+        562
+      ],
+      [
+        "192.168.1.100",
+        61
+      ],
+      [
+        "192.168.1.50",
+        1
+      ]
+    ],
+    "top_destinations": [
+      [
+        "192.168.1.1",
+        512
+      ],
+      [
+        "93.184.216.34",
+        60
+      ],
+      [
+        "192.168.1.5",
+        50
+      ],
+      [
+        "10.13.37.1",
+        1
+      ],
+      [
+        "203.0.113.50",
+        1
+      ]
+    ],
+    "top_ports": [
+      {
+        "port": 80,
+        "sessions": 61,
+        "service": "HTTP"
+      },
+      {
+        "port": 81,
+        "sessions": 3,
+        "service": "reserved/81"
+      },
+      {
+        "port": 406,
+        "sessions": 3,
+        "service": "reserved/406"
+      },
+      {
+        "port": 3,
+        "sessions": 2,
+        "service": "reserved/3"
+      },
+      {
+        "port": 21,
+        "sessions": 2,
+        "service": "FTP"
+      },
+      {
+        "port": 67,
+        "sessions": 2,
+        "service": "DHCP-SERVER"
+      },
+      {
+        "port": 139,
+        "sessions": 2,
+        "service": "NETBIOS-SSN"
+      },
+      {
+        "port": 152,
+        "sessions": 2,
+        "service": "reserved/152"
+      },
+      {
+        "port": 156,
+        "sessions": 2,
+        "service": "reserved/156"
+      },
+      {
+        "port": 193,
+        "sessions": 2,
+        "service": "reserved/193"
+      }
+    ],
+    "long_lived_sessions": [
+      {
+        "src": "192.168.1.50:49152",
+        "dst": "10.13.37.1:4444",
+        "service": "METASPLOIT",
+        "state": "SYN_SENT",
+        "duration": "34.0m",
+        "bytes_fwd": "2.2 KB",
+        "bytes_rev": "0 B",
+        "total_bytes": "2.2 KB",
+        "complete_handshake": false,
+        "start_time": "2023-11-14 22:13:25 UTC"
+      }
+    ],
+    "large_transfers": [],
+    "half_open_scanners": [
+      {
+        "ip": "192.168.1.200",
+        "half_open_count": 512
+      },
+      {
+        "ip": "192.168.1.100",
+        "half_open_count": 60
+      },
+      {
+        "ip": "192.168.1.50",
+        "half_open_count": 35
+      }
+    ]
+  }
+}

@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NetProbe Analysis Report — 2026-03-31 16:43:27 UTC</title>
+<style>
+  :root {
+    --bg-primary: #0d1117;
+    --bg-secondary: #161b22;
+    --bg-tertiary: #21262d;
+    --border: #30363d;
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+    --accent-blue: #58a6ff;
+    --accent-green: #3fb950;
+    --sev-critical: #ff3b3b;
+    --sev-high: #ff8c00;
+    --sev-medium: #ffd700;
+    --sev-low: #00c0ff;
+    --sev-info: #8b949e;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg-primary);
+         color: var(--text-primary); line-height: 1.6; }
+  .header { background: var(--bg-secondary); border-bottom: 1px solid var(--border);
+            padding: 24px 40px; display: flex; align-items: center; gap: 16px; }
+  .logo { font-size: 24px; font-weight: 700; color: var(--accent-blue); letter-spacing: -0.5px; }
+  .logo span { color: var(--text-secondary); font-weight: 400; font-size: 14px;
+               display: block; margin-top: 2px; }
+  .header-meta { margin-left: auto; text-align: right; font-size: 13px; color: var(--text-secondary); }
+  .container { max-width: 1400px; margin: 0 auto; padding: 32px 40px; }
+  .risk-banner { border-radius: 8px; padding: 20px 24px; margin-bottom: 28px;
+                 border: 1px solid; display: flex; align-items: center; gap: 16px; }
+  .risk-banner.CRITICAL { border-color: var(--sev-critical); background: rgba(255,59,59,0.08); }
+  .risk-banner.HIGH { border-color: var(--sev-high); background: rgba(255,140,0,0.08); }
+  .risk-banner.MEDIUM { border-color: var(--sev-medium); background: rgba(255,215,0,0.08); }
+  .risk-banner.LOW { border-color: var(--sev-low); background: rgba(0,192,255,0.08); }
+  .risk-banner.CLEAN { border-color: var(--accent-green); background: rgba(63,185,80,0.08); }
+  .risk-label { font-size: 28px; font-weight: 700; }
+  .risk-label.CRITICAL { color: var(--sev-critical); }
+  .risk-label.HIGH { color: var(--sev-high); }
+  .risk-label.MEDIUM { color: var(--sev-medium); }
+  .risk-label.LOW { color: var(--sev-low); }
+  .risk-label.CLEAN { color: var(--accent-green); }
+  .risk-desc { color: var(--text-secondary); font-size: 14px; }
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 16px; margin-bottom: 28px; }
+  .stat-card { background: var(--bg-secondary); border: 1px solid var(--border);
+               border-radius: 8px; padding: 16px 20px; }
+  .stat-value { font-size: 28px; font-weight: 700; color: var(--accent-blue); }
+  .stat-label { font-size: 12px; color: var(--text-secondary); margin-top: 4px;
+                text-transform: uppercase; letter-spacing: 0.5px; }
+  .section { margin-bottom: 32px; }
+  .section-title { font-size: 16px; font-weight: 600; color: var(--text-primary);
+                   border-bottom: 1px solid var(--border); padding-bottom: 12px;
+                   margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .section-title::before { content: ''; width: 3px; height: 18px;
+                            background: var(--accent-blue); border-radius: 2px; }
+  .card { background: var(--bg-secondary); border: 1px solid var(--border);
+          border-radius: 8px; overflow: hidden; }
+  .table-wrapper { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { background: var(--bg-tertiary); color: var(--text-secondary); font-weight: 600;
+       padding: 10px 14px; text-align: left; font-size: 11px; text-transform: uppercase;
+       letter-spacing: 0.5px; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px;
+           font-weight: 600; letter-spacing: 0.5px; }
+  .badge-CRITICAL { background: rgba(255,59,59,0.15); color: var(--sev-critical); border: 1px solid rgba(255,59,59,0.3); }
+  .badge-HIGH { background: rgba(255,140,0,0.15); color: var(--sev-high); border: 1px solid rgba(255,140,0,0.3); }
+  .badge-MEDIUM { background: rgba(255,215,0,0.15); color: var(--sev-medium); border: 1px solid rgba(255,215,0,0.3); }
+  .badge-LOW { background: rgba(0,192,255,0.15); color: var(--sev-low); border: 1px solid rgba(0,192,255,0.3); }
+  .badge-INFO { background: rgba(139,148,158,0.15); color: var(--sev-info); border: 1px solid rgba(139,148,158,0.3); }
+  .score-bar-wrap { display: flex; align-items: center; gap: 8px; }
+  .score-bar { height: 6px; border-radius: 3px; background: var(--bg-tertiary); width: 100px; }
+  .score-fill { height: 100%; border-radius: 3px; }
+  .evidence-list { list-style: none; font-size: 12px; color: var(--text-secondary); }
+  .evidence-list li::before { content: '→ '; color: var(--accent-blue); }
+  .evidence-list li { padding: 2px 0; }
+  .proto-bar { display: flex; height: 24px; border-radius: 6px; overflow: hidden;
+               gap: 1px; margin-bottom: 8px; }
+  .proto-seg { display: flex; align-items: center; justify-content: center;
+               font-size: 10px; font-weight: 600; color: white; min-width: 30px; }
+  .footer { text-align: center; padding: 24px; color: var(--text-secondary); font-size: 12px;
+            border-top: 1px solid var(--border); margin-top: 40px; }
+  code { background: var(--bg-tertiary); padding: 1px 6px; border-radius: 3px;
+         font-family: 'Consolas', 'Monaco', monospace; font-size: 12px; color: #79c0ff; }
+  .empty-state { color: var(--text-secondary); font-size: 13px; padding: 20px;
+                 text-align: center; font-style: italic; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } .container { padding: 16px; } }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div>
+    <div class="logo">NetProbe
+      <span>Network Traffic Analysis &amp; Threat Detection</span>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div>Analysis Report</div>
+    <div>2026-03-31 16:43:27 UTC</div>
+    <div>sample_captures/demo_capture.pcap</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Risk Banner -->
+  <div class="risk-banner CRITICAL">
+    <div>
+      <div class="risk-label CRITICAL">CRITICAL</div>
+      <div class="risk-desc">Overall Risk Level — 100.0/100 threat score</div>
+    </div>
+    <div style="margin-left: auto; text-align: right;">
+      <div style="font-size: 13px; color: var(--text-secondary);">
+        4 Critical &nbsp;|&nbsp;
+        0 High &nbsp;|&nbsp;
+        1 Medium &nbsp;|&nbsp;
+        0 Low
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Overview -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">3,298</div>
+      <div class="stat-label">Packets Analyzed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">5</div>
+      <div class="stat-label">Unique IPs</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">624</div>
+      <div class="stat-label">TCP Sessions</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value" style="color: var(--sev-critical);">4</div>
+      <div class="stat-label">High-Priority Threats</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">200</div>
+      <div class="stat-label">DNS Queries</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">34.1m</div>
+      <div class="stat-label">Capture Duration</div>
+    </div>
+  </div>
+
+  <!-- Protocol Distribution -->
+  
+  <div class="section">
+    <div class="section-title">Protocol Distribution</div>
+    <div class="card" style="padding: 20px;">
+      <div class="proto-bar">
+        <div class="proto-seg" style="background:#58a6ff; width:92.72286234081261%;">
+          TCP 93%
+        </div>
+        <div class="proto-seg" style="background:#3fb950; width:6.064281382656155%;">
+          
+        </div>
+        <div class="proto-seg" style="background:#f78166; width:1.2128562765312312%;">
+          
+        </div>
+        <div class="proto-seg" style="background:#8b949e; flex:1;">Other</div>
+      </div>
+      <div style="font-size:12px; color:var(--text-secondary); display:flex; gap:16px; flex-wrap:wrap;">
+        <span>■ TCP: 92.7%</span>
+        <span>■ UDP: 6.1%</span>
+        <span>■ ICMP: 1.2%</span>
+        <span>🔒 Encrypted: 97.1%</span>
+        <span>Top port: 443/HTTPS</span>
+      </div>
+    </div>
+  </div>
+  
+
+  <!-- Threat Findings -->
+  <div class="section">
+    <div class="section-title">Threat Findings by Host</div>
+    <div class="card table-wrapper">
+      
+      <table>
+        <thead>
+          <tr>
+            <th>IP / Endpoint</th>
+            <th>Score</th>
+            <th>Severity</th>
+            <th>Categories</th>
+            <th>Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+        
+          <tr>
+            <td><code>192.168.1.50</code></td>
+            <td>
+              <div class="score-bar-wrap">
+                <span style="font-weight:600; min-width:32px;">100</span>
+                <div class="score-bar">
+                  <div class="score-fill" style="width:100.0%;
+                       background:var(--sev-critical)
+                       ;"></div>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+            <td><span class="badge badge-INFO" style="margin:1px;">C2</span><span class="badge badge-INFO" style="margin:1px;">DGA</span></td>
+            <td>
+              <ul class="evidence-list">
+                
+                <li>C2 Beacon: 35 connections to 10.13.37.1:4444 every ~60s (CV=0.004)</li>
+                
+                <li>DNS dga: 622s56pnmpvxcywxwcp.ga</li>
+                
+                <li>DNS dga: coh47kw69yu3fhmum22pyw.xyz</li>
+                
+              </ul>
+            </td>
+          </tr>
+        
+          <tr>
+            <td><code>192.168.1.100</code></td>
+            <td>
+              <div class="score-bar-wrap">
+                <span style="font-weight:600; min-width:32px;">100</span>
+                <div class="score-bar">
+                  <div class="score-fill" style="width:100.0%;
+                       background:var(--sev-critical)
+                       ;"></div>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+            <td><span class="badge badge-INFO" style="margin:1px;">C2</span><span class="badge badge-INFO" style="margin:1px;">Exfiltration</span></td>
+            <td>
+              <ul class="evidence-list">
+                
+                <li>C2 Beacon: 60 connections to 93.184.216.34:80 every ~25s (CV=0.045)</li>
+                
+                <li>Exfil: 3.0 MB sent to 203.0.113.50:443</li>
+                
+              </ul>
+            </td>
+          </tr>
+        
+          <tr>
+            <td><code>192.168.1.75</code></td>
+            <td>
+              <div class="score-bar-wrap">
+                <span style="font-weight:600; min-width:32px;">100</span>
+                <div class="score-bar">
+                  <div class="score-fill" style="width:100.0%;
+                       background:var(--sev-critical)
+                       ;"></div>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+            <td><span class="badge badge-INFO" style="margin:1px;">Exfiltration</span><span class="badge badge-INFO" style="margin:1px;">Tunneling</span></td>
+            <td>
+              <ul class="evidence-list">
+                
+                <li>DNS tunneling: evil-c2.net</li>
+                
+                <li>DNS exfiltration: evil-c2.net</li>
+                
+              </ul>
+            </td>
+          </tr>
+        
+          <tr>
+            <td><code>192.168.1.200</code></td>
+            <td>
+              <div class="score-bar-wrap">
+                <span style="font-weight:600; min-width:32px;">97</span>
+                <div class="score-bar">
+                  <div class="score-fill" style="width:97.2%;
+                       background:var(--sev-critical)
+                       ;"></div>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+            <td><span class="badge badge-INFO" style="margin:1px;">Reconnaissance</span></td>
+            <td>
+              <ul class="evidence-list">
+                
+                <li>Recon: syn_scan (512 ports, 1 IPs)</li>
+                
+                <li>Recon: xmas_scan (44 ports, 1 IPs)</li>
+                
+                <li>Recon: icmp_sweep (0 ports, 25 IPs)</li>
+                
+              </ul>
+            </td>
+          </tr>
+        
+          <tr>
+            <td><code>192.168.1.90</code></td>
+            <td>
+              <div class="score-bar-wrap">
+                <span style="font-weight:600; min-width:32px;">52</span>
+                <div class="score-bar">
+                  <div class="score-fill" style="width:52.5%;
+                       background:var(--sev-medium)
+                       ;"></div>
+                </div>
+              </div>
+            </td>
+            <td><span class="badge badge-MEDIUM">MEDIUM</span></td>
+            <td><span class="badge badge-INFO" style="margin:1px;">Anomaly</span></td>
+            <td>
+              <ul class="evidence-list">
+                
+                <li>Protocol anomaly: icmp_tunneling</li>
+                
+              </ul>
+            </td>
+          </tr>
+        
+        </tbody>
+      </table>
+      
+    </div>
+  </div>
+
+  <!-- C2 Beacons -->
+  
+  <div class="section">
+    <div class="section-title">C2 Beacon Detection</div>
+    <div class="card table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Source IP</th><th>Destination</th><th>Period</th><th>Jitter (CV)</th><th>Connections</th><th>Score</th><th>Evidence</th></tr>
+        </thead>
+        <tbody>
+        
+          <tr>
+            <td><code>192.168.1.50</code></td>
+            <td><code>10.13.37.1:4444</code><br>
+                <span style="font-size:11px;color:var(--text-secondary);">METASPLOIT</span></td>
+            <td>1.0m</td>
+            <td style="color:var(--sev-critical);">
+                0.0043</td>
+            <td>35</td>
+            <td><span class="badge badge-CRITICAL">100.0</span></td>
+            <td><ul class="evidence-list"><li>Near-perfect periodicity: CV=0.0043 (< 0.05 = highly automated)</li><li>Beacon period: 1.0m (±255.6ms)</li></ul></td>
+          </tr>
+        
+          <tr>
+            <td><code>192.168.1.100</code></td>
+            <td><code>93.184.216.34:80</code><br>
+                <span style="font-size:11px;color:var(--text-secondary);">HTTP</span></td>
+            <td>25.0s</td>
+            <td style="color:var(--sev-critical);">
+                0.0447</td>
+            <td>60</td>
+            <td><span class="badge badge-CRITICAL">91.0</span></td>
+            <td><ul class="evidence-list"><li>Near-perfect periodicity: CV=0.0447 (< 0.05 = highly automated)</li><li>Beacon period: 25.0s (±1.1s)</li></ul></td>
+          </tr>
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+
+  <!-- DNS Analysis -->
+  
+  <div class="section">
+    <div class="section-title">DNS Threat Findings</div>
+    <div class="card table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Domain</th><th>Type</th><th>Severity</th><th>Score</th><th>Packets</th><th>Evidence</th></tr>
+        </thead>
+        <tbody>
+        
+          <tr>
+            <td><code>evil-c2.net</code></td>
+            <td><span class="badge badge-INFO">tunneling</span></td>
+            <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+            <td>100</td>
+            <td>90</td>
+            <td><ul class="evidence-list"><li>Long subdomain labels: 90 labels > 30 chars (max: 55)</li><li>High-entropy subdomains: 90 labels with entropy > 3.5 (max: 4.77)</li></ul></td>
+          </tr>
+        
+          <tr>
+            <td><code>622s56pnmpvxcywxwcp.ga</code></td>
+            <td><span class="badge badge-INFO">dga</span></td>
+            <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+            <td>90</td>
+            <td>1</td>
+            <td><ul class="evidence-list"><li>DGA indicator: high_consonant_ratio:1.00</li><li>Domain: 622s56pnmpvxcywxwcp.ga</li></ul></td>
+          </tr>
+        
+          <tr>
+            <td><code>coh47kw69yu3fhmum22pyw.xyz</code></td>
+            <td><span class="badge badge-INFO">dga</span></td>
+            <td><span class="badge badge-HIGH">HIGH</span></td>
+            <td>75</td>
+            <td>1</td>
+            <td><ul class="evidence-list"><li>DGA indicator: high_entropy:3.91</li><li>Domain: coh47kw69yu3fhmum22pyw.xyz</li></ul></td>
+          </tr>
+        
+          <tr>
+            <td><code>w7ubux306bjvr01c.xyz</code></td>
+            <td><span class="badge badge-INFO">dga</span></td>
+            <td><span class="badge badge-HIGH">HIGH</span></td>
+            <td>71</td>
+            <td>1</td>
+            <td><ul class="evidence-list"><li>DGA indicator: high_entropy:3.62</li><li>Domain: w7ubux306bjvr01c.xyz</li></ul></td>
+          </tr>
+        
+          <tr>
+            <td><code>rc93c02hktwpyoksljkn5.tk</code></td>
+            <td><span class="badge badge-INFO">dga</span></td>
+            <td><span class="badge badge-HIGH">HIGH</span></td>
+            <td>77</td>
+            <td>1</td>
+            <td><ul class="evidence-list"><li>DGA indicator: high_entropy:4.07</li><li>Domain: rc93c02hktwpyoksljkn5.tk</li></ul></td>
+          </tr>
+        
+          <tr>
+            <td><code>bn2zfruy2r8q.tk</code></td>
+            <td><span class="badge badge-INFO">dga</span></td>
+            <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+            <td>82</td>
+            <td>1</td>
+            <td><ul class="evidence-list"><li>DGA indicator: high_consonant_ratio:0.89</li><li>Domain: bn2zfruy2r8q.tk</li></ul></td>
+          </tr>
+        
+          <tr>
+            <td><code>sxtoc24xm0gn673mqg.ml</code></td>
+            <td><span class="badge badge-INFO">dga</span></td>
+            <td><span class="badge badge-HIGH">HIGH</span></td>
+            <td>74</td>
+            <td>1</td>
+            <td><ul class="evidence-list"><li>DGA indicator: high_entropy:3.84</li><li>Domain: sxtoc24xm0gn673mqg.ml</li></ul></td>
+          </tr>
+        
+          <tr>
+            <td><code>5ucydh2499w3vxzs7t.tk</code></td>
+            <td><span class="badge badge-INFO">dga</span></td>
+            <td><span class="badge badge-HIGH">HIGH</span></td>
+            <td>77</td>
+            <td>1</td>
+            <td><ul class="evidence-list"><li>DGA indicator: high_entropy:4.06</li><li>Domain: 5ucydh2499w3vxzs7t.tk</li></ul></td>
+          </tr>
+        
+          <tr>
+            <td><code>77t83kr9zpyuy.ml</code></td>
+            <td><span class="badge badge-INFO">dga</span></td>
+            <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+            <td>81</td>
+            <td>1</td>
+            <td><ul class="evidence-list"><li>DGA indicator: high_consonant_ratio:0.88</li><li>Domain: 77t83kr9zpyuy.ml</li></ul></td>
+          </tr>
+        
+          <tr>
+            <td><code>1pkkxupydfkq5y3d3k.top</code></td>
+            <td><span class="badge badge-INFO">dga</span></td>
+            <td><span class="badge badge-CRITICAL">CRITICAL</span></td>
+            <td>85</td>
+            <td>1</td>
+            <td><ul class="evidence-list"><li>DGA indicator: high_consonant_ratio:0.93</li><li>Domain: 1pkkxupydfkq5y3d3k.top</li></ul></td>
+          </tr>
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+
+  <!-- Exfiltration Findings -->
+  
+  <div class="section">
+    <div class="section-title">Data Exfiltration Findings</div>
+    <div class="card table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Source IP</th><th>Destination</th><th>Type</th><th>Bytes Out</th><th>Upload Ratio</th><th>Severity</th></tr>
+        </thead>
+        <tbody>
+        
+          <tr>
+            <td><code>192.168.1.100</code></td>
+            <td><code>203.0.113.50:443</code></td>
+            <td><span class="badge badge-INFO">high_upload_ratio</span></td>
+            <td style="color:var(--sev-high);">3.0 MB</td>
+            <td>100.0%</td>
+            <td><span class="badge badge-HIGH">HIGH</span></td>
+          </tr>
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+
+  <!-- Scan Findings -->
+  
+  <div class="section">
+    <div class="section-title">Network Reconnaissance Findings</div>
+    <div class="card table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Scanner IP</th><th>Scan Type</th><th>Ports Hit</th><th>IPs Hit</th><th>Pattern</th><th>Score</th></tr>
+        </thead>
+        <tbody>
+        
+          <tr>
+            <td><code>192.168.1.200</code></td>
+            <td><span class="badge badge-HIGH">syn_scan</span></td>
+            <td>512</td>
+            <td>1</td>
+            <td>vertical</td>
+            <td><span class="badge badge-CRITICAL">90</span></td>
+          </tr>
+        
+          <tr>
+            <td><code>192.168.1.200</code></td>
+            <td><span class="badge badge-HIGH">xmas_scan</span></td>
+            <td>44</td>
+            <td>1</td>
+            <td>vertical</td>
+            <td><span class="badge badge-CRITICAL">90</span></td>
+          </tr>
+        
+          <tr>
+            <td><code>192.168.1.200</code></td>
+            <td><span class="badge badge-HIGH">icmp_sweep</span></td>
+            <td>0</td>
+            <td>25</td>
+            <td>horizontal</td>
+            <td><span class="badge badge-CRITICAL">80</span></td>
+          </tr>
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+
+  <!-- Protocol Anomalies -->
+  
+  <div class="section">
+    <div class="section-title">Protocol Anomalies</div>
+    <div class="card table-wrapper">
+      <table>
+        <thead>
+          <tr><th>Anomaly Type</th><th>Description</th><th>Packets</th><th>Severity</th></tr>
+        </thead>
+        <tbody>
+        
+          <tr>
+            <td><code>icmp_tunneling</code></td>
+            <td>ICMP packets with unusually large payloads detected</td>
+            <td>15</td>
+            <td><span class="badge badge-HIGH">HIGH</span></td>
+          </tr>
+        
+          <tr>
+            <td><code>protocol_on_nonstandard_port</code></td>
+            <td>HTTP traffic on non-standard ports: [49395, 49423, 49539, 50159, 50438, 50533, 50540, 50715, 51410, 52191, 52248, 52276, 52768, 52816, 53120, 53498, 53744, 54272, 54796, 54949, 55063, 55256, 55320, 55549, 55618, 56413, 56578, 56721, 56740, 56971, 57578, 57635, 57856, 58302, 58613, 59164, 59186, 59371, 59625, 59679, 60070, 60482, 60755, 60931, 61131, 61676, 61707, 61825, 62083, 63416, 63427, 63687, 63811, 64030, 64045, 64217, 64380, 65016, 65078, 65265]</td>
+            <td>60</td>
+            <td><span class="badge badge-MEDIUM">MEDIUM</span></td>
+          </tr>
+        
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
+
+</div>
+
+<div class="footer">
+  NetProbe v1.0 · Generated 2026-03-31 16:43:27 UTC ·
+  <a href="https://github.com/marez8505/NetProbe" style="color:var(--accent-blue);">github.com/marez8505/NetProbe</a>
+</div>
+
+</body>
+</html>
