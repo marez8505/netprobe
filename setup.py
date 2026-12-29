@@ -30,7 +30,7 @@ setup(
     include_package_data=True,
     python_requires=">=3.8",
     install_requires=[
-        "jinja2>=3.0.0",
+        "jinja2>=3.1.6",
     ],
     extras_require={
         "dev": [

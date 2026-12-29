@@ -4,7 +4,7 @@
 # All packet parsing uses Python's built-in struct module — no scapy, dpkt, or pyshark.
 #
 # Runtime dependency:
-jinja2>=3.0.0    # HTML report generation only; falls back to basic HTML if not installed
+jinja2>=3.1.6    # HTML report generation only; falls back to basic HTML if not installed
 
 # Development/testing dependencies (not required for core functionality):
 # pytest>=7.0.0

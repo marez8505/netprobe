@@ -13,6 +13,7 @@ Provides:
 
 import math
 import re
+import unicodedata
 import base64
 import binascii
 import string
@@ -553,3 +554,32 @@ def group_by(items: Iterable, key_func) -> Dict:
 def sliding_window(lst: List, size: int, step: int = 1) -> List[List]:
     """Generate sliding windows over a list."""
     return [lst[i:i+size] for i in range(0, len(lst) - size + 1, step)]
+
+
+_ANSI_ESCAPE_RE = re.compile(
+    r"\x1B(?:"
+    r"\[[0-?]*[ -/]*[@-~]|"                    # CSI sequences
+    r"\][^\x07\x1B]*(?:\x07|\x1B\\)|"         # OSC strings
+    r"[PX^_].*?(?:\x1B\\|\x07)|"              # DCS/PM/APC strings
+    r"[@-_Z\\-_]"                             # two-character escapes
+    r")",
+    re.DOTALL,
+)
+
+
+def sanitize_terminal(value):
+    """Strip ANSI/OSC escape sequences and terminal control/format characters.
+
+    Attacker-controlled strings from PCAP metadata (DNS names, payloads,
+    evidence text) can contain ANSI/OSC sequences that spoof terminal output.
+    This removes those sequences and remaining C0/C1 controls (except tab,
+    newline, carriage return) and Unicode format characters, preserving
+    printable text.
+    """
+    if not isinstance(value, str):
+        return value
+    text = _ANSI_ESCAPE_RE.sub("", value)
+    return "".join(
+        ch for ch in text
+        if ch in "\t\n\r" or unicodedata.category(ch) not in ("Cc", "Cf", "Cs")
+    )

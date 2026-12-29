@@ -17,6 +17,7 @@ The HTML report includes:
   - Top talkers and connection statistics
 """
 
+import html
 import json
 import os
 from datetime import datetime
@@ -429,7 +430,7 @@ class ReportGenerator:
 
     def __init__(self):
         if JINJA2_AVAILABLE:
-            self._env = Environment(loader=BaseLoader())
+            self._env = Environment(loader=BaseLoader(), autoescape=True)
             self._env.filters["format_num"] = lambda n: f"{n:,}"
         else:
             self._env = None
@@ -580,10 +581,10 @@ class ReportGenerator:
         ]
         for entry in ctx.get("threat_entries", []):
             lines.append(
-                f"<tr><td>{entry['ip']}</td>"
-                f"<td>{entry['threat_score']}</td>"
-                f"<td>{entry['severity']}</td>"
-                f"<td>{', '.join(entry['categories'])}</td></tr>"
+                f"<tr><td>{html.escape(str(entry['ip']))}</td>"
+                f"<td>{html.escape(str(entry['threat_score']))}</td>"
+                f"<td>{html.escape(str(entry['severity']))}</td>"
+                f"<td>{html.escape(', '.join(entry['categories']))}</td></tr>"
             )
         lines += ["</table>", "</body></html>"]
         return "\n".join(lines)

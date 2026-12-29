@@ -34,6 +34,8 @@ import time
 from pathlib import Path
 from typing import Optional
 
+from .utils import sanitize_terminal
+
 # ─── ANSI color codes ─────────────────────────────────────────────────────────
 _HAS_COLOR = sys.platform != "win32" or os.environ.get("FORCE_COLOR")
 
@@ -89,7 +91,7 @@ def print_finding(severity: str, text: str):
         "LOW":      "[LOW]     ",
         "INFO":     "[INFO]    ",
     }.get(severity, "[INFO]")
-    print(f"  {color_fn(prefix)} {text}")
+    print(f"  {color_fn(prefix)} {sanitize_terminal(text)}")
 
 
 def analyze_pcap(pcap_path: str, args) -> Optional[object]:
@@ -263,9 +265,9 @@ def cmd_analyze(args):
     if report.top_dns_findings:
         print_section("DNS Threat Findings")
         for f in report.top_dns_findings[:5]:
-            print_finding(f["severity"], f"{f['type'].upper()}: {f['domain']}")
+            print_finding(f["severity"], f"{f['type'].upper()}: {sanitize_terminal(f['domain'])}")
             for ev in f["evidence"][:1]:
-                print(f"             {DIM('→')} {DIM(ev)}")
+                print(f"             {DIM('→')} {DIM(sanitize_terminal(ev))}")
 
     if report.top_scan_events:
         print_section("Reconnaissance Findings")
@@ -339,18 +341,18 @@ def cmd_dns(args):
     if result.findings:
         print_section("DNS Threat Findings")
         for finding in sorted(result.findings, key=lambda x: x.score, reverse=True):
-            print_finding(finding.severity, f"{finding.finding_type.upper()}: {finding.domain}")
+            print_finding(finding.severity, f"{finding.finding_type.upper()}: {sanitize_terminal(finding.domain)}")
             for ev in finding.evidence[:3]:
-                print(f"             {DIM('→')} {DIM(ev)}")
+                print(f"             {DIM('→')} {DIM(sanitize_terminal(ev))}")
 
     print_section("Top Queried Domains")
     for domain, count_ in result.top_queried_domains[:15]:
-        print(f"  {count_:>5}  {domain}")
+        print(f"  {count_:>5}  {sanitize_terminal(domain)}")
 
     if result.dga_candidates:
         print_section("DGA Candidates")
         for domain, score_ in result.dga_candidates[:10]:
-            print_finding("HIGH", f"{domain} (score: {score_:.1f})")
+            print_finding("HIGH", f"{sanitize_terminal(domain)} (score: {score_:.1f})")
 
     print()
 
